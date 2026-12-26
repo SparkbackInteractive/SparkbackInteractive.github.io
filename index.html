@@ -261,6 +261,12 @@
             gap: 1rem;
         }
 
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
         .app-ads-link {
             color: var(--text-muted);
             text-decoration: none;
@@ -324,9 +330,9 @@
     <section id="contact" class="section">
         <h2 class="section-title">Support & Inquiries</h2>
         <div class="contact-box">
-            <p>Have feedback, bug reports, or business inquiries for Sparkback Interactive?</p>
+            <p>Have feedback, bug reports, complaints, or business inquiries for Sparkback Interactive?</p>
             <div class="email-row">
-                <span class="email-text" id="emailAddress">sparkbackinteractive@gmail.com</span>
+                <span class="email-text" id="emailAddress">lonewolfstudiosdev@gmail.com</span>
                 <button class="copy-btn" onclick="copyEmail()">Copy</button>
             </div>
         </div>
@@ -334,7 +340,8 @@
 
     <footer>
         <div>&copy; 2026 Sparkback Interactive. All rights reserved.</div>
-        <div>
+        <div class="footer-links">
+            <a href="/privacy-policy.html" class="app-ads-link">Privacy Policy</a>
             <a href="/app-ads.txt" class="app-ads-link" target="_blank">app-ads.txt</a>
         </div>
     </footer>
