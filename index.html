@@ -148,6 +148,12 @@
             padding-left: 1rem;
         }
 
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
         .game-card {
             background: var(--bg-card);
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -164,6 +170,10 @@
             border-color: var(--neon-cyan);
         }
 
+        .game-card.upcoming:hover {
+            border-color: var(--neon-orange);
+        }
+
         .game-info h3 {
             font-size: 1.5rem;
             color: #fff;
@@ -176,6 +186,11 @@
             font-family: 'Orbitron', sans-serif;
             margin-bottom: 1rem;
             display: block;
+            text-transform: uppercase;
+        }
+
+        .game-status.upcoming {
+            color: var(--neon-orange);
         }
 
         .game-info p {
@@ -200,6 +215,19 @@
         .btn-outline:hover {
             background: rgba(0, 243, 255, 0.1);
             box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-disabled {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(255, 94, 0, 0.4);
+            color: var(--neon-orange);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            cursor: default;
+            opacity: 0.85;
         }
 
         /* Contact Section */
@@ -314,15 +342,30 @@
     </section>
 
     <section id="games" class="section">
-        <h2 class="section-title">Featured Title</h2>
-        <div class="game-card">
-            <div class="game-info">
-                <span class="game-status">Coming Soon to Google Play</span>
-                <h3>Last Ship</h3>
-                <p>Command the final vessel through hostile space. Dodge, survive, and push your reflexes to the limit in our debut mobile release.</p>
+        <h2 class="section-title">Our Games</h2>
+        <div class="games-list">
+            <!-- Released Game -->
+            <div class="game-card">
+                <div class="game-info">
+                    <span class="game-status">Available on Google Play</span>
+                    <h3>Last Ship</h3>
+                    <p>Command the final vessel through hostile space. Dodge, survive, and push your reflexes to the limit in our debut mobile release.</p>
+                </div>
+                <div>
+                    <a href="#" class="btn-outline" target="_blank">Get on Google Play</a>
+                </div>
             </div>
-            <div>
-                <a href="#" class="btn-outline">Google Play</a>
+
+            <!-- Coming Soon Game -->
+            <div class="game-card upcoming">
+                <div class="game-info">
+                    <span class="game-status upcoming">Coming Soon</span>
+                    <h3>Rocket Climb</h3>
+                    <p>Fire up the thrusters and ascend through relentless obstacles in a high-velocity vertical arcade challenge.</p>
+                </div>
+                <div>
+                    <span class="btn-disabled">Coming Soon</span>
+                </div>
             </div>
         </div>
     </section>
