@@ -1,426 +1,354 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lone Wolf Studios — Indie Game Development</title>
-  <style>
-    :root {
-      --bg-dark: #06070d;
-      --bg-card: #0d101c;
-      --neon-cyan: #00f3ff;
-      --neon-magenta: #ff2a85;
-      --neon-purple: #9d4edd;
-      --text-main: #f0f4f8;
-      --text-muted: #94a3b8;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparkback Interactive | Indie Mobile Game Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07070b;
+            --bg-card: #11111a;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #b026ff;
+            --neon-orange: #ff5e00;
+            --text-main: #f0f0f5;
+            --text-muted: #9494a8;
+        }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: var(--bg-dark);
-      color: var(--text-main);
-      min-height: 100vh;
-      overflow-x: hidden;
-      background-image:
-        linear-gradient(rgba(0, 243, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 243, 255, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
-    }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(176, 38, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.08), transparent 25%);
+        }
 
-    /* Ambient Glow */
-    .glow-orb {
-      position: fixed;
-      width: 400px;
-      height: 400px;
-      border-radius: 50%;
-      filter: blur(120px);
-      opacity: 0.16;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .glow-cyan {
-      top: -120px;
-      left: -120px;
-      background: var(--neon-cyan);
-    }
-    .glow-magenta {
-      bottom: -120px;
-      right: -120px;
-      background: var(--neon-magenta);
-    }
+        h1, h2, h3, .logo {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1.5px;
+        }
 
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 7, 11, 0.85);
+        }
 
-    /* Header / Nav */
-    header {
-      padding: 28px 0;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid rgba(0, 243, 255, 0.15);
-    }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
 
-    .brand {
-      font-size: 1.4rem;
-      font-weight: 800;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-main);
-      text-shadow: 0 0 10px rgba(0, 243, 255, 0.7);
-    }
+        .logo span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+        }
 
-    .brand span {
-      color: var(--neon-cyan);
-    }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
 
-    nav a {
-      color: var(--text-muted);
-      text-decoration: none;
-      margin-left: 24px;
-      font-size: 0.9rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      transition: color 0.25s, text-shadow 0.25s;
-    }
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
 
-    nav a:hover {
-      color: var(--neon-cyan);
-      text-shadow: 0 0 8px var(--neon-cyan);
-    }
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 8% 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 96px 0 72px;
-    }
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border: 1px solid var(--neon-orange);
+            color: var(--neon-orange);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.2);
+        }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 16px;
-      border: 1px solid var(--neon-cyan);
-      border-radius: 999px;
-      font-size: 0.75rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--neon-cyan);
-      box-shadow: 0 0 14px rgba(0, 243, 255, 0.25);
-      margin-bottom: 24px;
-    }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 4.2rem);
-      font-weight: 900;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      margin-bottom: 18px;
-      text-shadow: 0 0 18px rgba(0, 243, 255, 0.55), 0 0 36px rgba(255, 42, 133, 0.3);
-    }
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
 
-    .hero p {
-      max-width: 620px;
-      margin: 0 auto 36px;
-      font-size: 1.1rem;
-      line-height: 1.7;
-      color: var(--text-muted);
-    }
+        .btn-primary {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
 
-    .cta-btn {
-      display: inline-block;
-      padding: 14px 32px;
-      border: 2px solid var(--neon-cyan);
-      color: var(--bg-dark);
-      background: var(--neon-cyan);
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      text-decoration: none;
-      border-radius: 6px;
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.5);
-      transition: transform 0.2s, box-shadow 0.2s, background 0.2s, color 0.2s;
-    }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+        }
 
-    .cta-btn:hover {
-      background: transparent;
-      color: var(--neon-cyan);
-      transform: translateY(-2px);
-      box-shadow: 0 0 28px rgba(0, 243, 255, 0.8);
-    }
+        /* Games Section */
+        .section {
+            padding: 4rem 8%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-    /* Section Headings */
-    .section-title {
-      font-size: 1.6rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      margin-bottom: 28px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 1rem;
+        }
 
-    .section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, var(--neon-cyan), transparent);
-      opacity: 0.5;
-    }
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            transition: border-color 0.3s;
+        }
 
-    /* Cards */
-    .projects-section {
-      padding: 36px 0 80px;
-    }
+        .game-card:hover {
+            border-color: var(--neon-cyan);
+        }
 
-    .featured-card {
-      background: linear-gradient(135deg, rgba(0, 243, 255, 0.08), rgba(13, 16, 28, 0.95));
-      border: 1px solid var(--neon-cyan);
-      border-radius: 14px;
-      padding: 36px;
-      margin-bottom: 40px;
-      box-shadow: 0 0 24px rgba(0, 243, 255, 0.15);
-      transition: transform 0.25s, box-shadow 0.25s;
-    }
+        .game-info h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
 
-    .featured-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0 34px rgba(0, 243, 255, 0.3);
-    }
+        .game-status {
+            color: var(--neon-cyan);
+            font-size: 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            display: block;
+        }
 
-    .tag {
-      display: inline-block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border-radius: 4px;
-      margin-bottom: 14px;
-    }
+        .game-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+        }
 
-    .tag-live {
-      color: var(--neon-cyan);
-      border: 1px solid var(--neon-cyan);
-      background: rgba(0, 243, 255, 0.08);
-    }
+        .btn-outline {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
 
-    .tag-upcoming {
-      color: var(--neon-magenta);
-      border: 1px solid var(--neon-magenta);
-      background: rgba(255, 42, 133, 0.08);
-    }
+        .btn-outline:hover {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
 
-    .tag-dev {
-      color: var(--neon-purple);
-      border: 1px solid var(--neon-purple);
-      background: rgba(157, 78, 221, 0.1);
-    }
+        /* Contact Section */
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
 
-    .featured-card h3 {
-      font-size: 2rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-      color: var(--text-main);
-    }
+        .email-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.7rem 1.2rem;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-top: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
 
-    .featured-card p {
-      color: var(--text-muted);
-      line-height: 1.65;
-      max-width: 720px;
-      margin-bottom: 24px;
-    }
+        .email-text {
+            color: var(--neon-cyan);
+            font-family: monospace;
+            font-size: 1rem;
+        }
 
-    .outline-btn {
-      display: inline-block;
-      padding: 10px 22px;
-      border: 1px solid var(--neon-cyan);
-      color: var(--neon-cyan);
-      text-decoration: none;
-      text-transform: uppercase;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      border-radius: 5px;
-      transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-    }
+        .copy-btn {
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
 
-    .outline-btn:hover {
-      background: var(--neon-cyan);
-      color: var(--bg-dark);
-      box-shadow: 0 0 18px rgba(0, 243, 255, 0.6);
-    }
+        .copy-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+        }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 24px;
-    }
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid rgba(255, 42, 133, 0.35);
-      border-radius: 12px;
-      padding: 28px;
-      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-    }
+        .app-ads-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 3px;
+            transition: border-color 0.2s, color 0.2s;
+        }
 
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: var(--neon-magenta);
-      box-shadow: 0 0 24px rgba(255, 42, 133, 0.22);
-    }
+        .app-ads-link:hover {
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+        }
 
-    .card h3 {
-      font-size: 1.35rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      margin-bottom: 10px;
-    }
-
-    .card p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.6;
-    }
-
-    /* Footer */
-    footer {
-      border-top: 1px solid rgba(0, 243, 255, 0.15);
-      padding: 32px 0;
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.85rem;
-    }
-
-    /* Floating corner app-ads.txt button */
-    .ads-txt-btn {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 100;
-      padding: 8px 14px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--neon-cyan);
-      background: rgba(6, 7, 13, 0.88);
-      border: 1px solid rgba(0, 243, 255, 0.55);
-      border-radius: 6px;
-      text-decoration: none;
-      backdrop-filter: blur(6px);
-      box-shadow: 0 0 12px rgba(0, 243, 255, 0.25);
-      transition: all 0.2s ease;
-    }
-
-    .ads-txt-btn:hover {
-      background: var(--neon-cyan);
-      color: var(--bg-dark);
-      box-shadow: 0 0 20px rgba(0, 243, 255, 0.75);
-    }
-
-    @media (max-width: 600px) {
-      header {
-        flex-direction: column;
-        gap: 14px;
-      }
-      nav a {
-        margin: 0 12px;
-      }
-      .featured-card {
-        padding: 24px;
-      }
-    }
-  </style>
+        @media (max-width: 768px) {
+            .game-card {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
-  <div class="glow-orb glow-cyan"></div>
-  <div class="glow-orb glow-magenta"></div>
 
-  <div class="container">
     <header>
-      <div class="brand">Lone Wolf <span>Studios</span></div>
-      <nav>
-        <a href="#projects">Projects</a>
-        <a href="#upcoming">Upcoming</a>
-        <a href="#contact">Contact</a>
-      </nav>
+        <a href="#" class="logo">Sparkback <span>Interactive</span></a>
+        <nav class="nav-links">
+            <a href="#games">Games</a>
+            <a href="#contact">Support</a>
+        </nav>
     </header>
 
-    <main>
-      <section class="hero">
-        <div class="badge">Independent Game Studio</div>
-        <h1>Lone Wolf Studios</h1>
-        <p>
-          Crafting sharp, atmospheric mobile games built for high-replayability action and classic arcade energy.
-        </p>
-        <a href="#projects" class="cta-btn">Explore Games</a>
-      </section>
+    <section class="hero">
+        <div class="badge">New Horizon • Est. 2026</div>
+        <h1>Reignite the Thrill of Arcade Gaming</h1>
+        <p>Sparkback Interactive is an independent mobile game studio crafting fast-paced, high-stakes arcade and action experiences.</p>
+        <a href="#games" class="btn-primary">Explore Our Games</a>
+    </section>
 
-      <section id="projects" class="projects-section">
-        <h2 class="section-title">Featured Project</h2>
-        <div class="featured-card">
-          <span class="tag tag-live">Flagship • Live on Google Play</span>
-          <h3>Last Ship</h3>
-          <p>
-            Command the final vessel standing. Navigate relentless waves, upgrade your firepower, and survive as long as your reflexes hold out in our flagship mobile experience.
-          </p>
-          <!-- Replace # with your actual Google Play Store URL -->
-          <a href="#" class="outline-btn" id="play-store-link">Play on Google Play</a>
+    <section id="games" class="section">
+        <h2 class="section-title">Featured Title</h2>
+        <div class="game-card">
+            <div class="game-info">
+                <span class="game-status">Coming Soon to Google Play</span>
+                <h3>Last Ship</h3>
+                <p>Command the final vessel through hostile space. Dodge, survive, and push your reflexes to the limit in our debut mobile release.</p>
+            </div>
+            <div>
+                <a href="#" class="btn-outline">Google Play</a>
+            </div>
         </div>
+    </section>
 
-        <h2 id="upcoming" class="section-title">Upcoming Projects</h2>
-        <div class="grid">
-          <div class="card">
-            <span class="tag tag-upcoming">Coming Soon</span>
-            <h3>Rocket Climb</h3>
-            <p>
-              Blast upward through tight neon corridors, dodge hazards, and chase the highest altitude in this fast-paced vertical arcade climber.
-            </p>
-          </div>
-          <div class="card">
-            <span class="tag tag-dev">In Development</span>
-            <h3>More Projects</h3>
-            <p>
-              New prototypes and indie arcade experiments are actively in the works at Lone Wolf Studios. Stay tuned for future announcements.
-            </p>
-          </div>
+    <section id="contact" class="section">
+        <h2 class="section-title">Support & Inquiries</h2>
+        <div class="contact-box">
+            <p>Have feedback, bug reports, or business inquiries for Sparkback Interactive?</p>
+            <div class="email-row">
+                <span class="email-text" id="emailAddress">sparkbackinteractive@gmail.com</span>
+                <button class="copy-btn" onclick="copyEmail()">Copy</button>
+            </div>
         </div>
-      </section>
-    </main>
+    </section>
 
-    <footer id="contact">
-      <p>&copy; <span id="year"></span> Lone Wolf Studios. All rights reserved.</p>
+    <footer>
+        <div>&copy; 2026 Sparkback Interactive. All rights reserved.</div>
+        <div>
+            <a href="/app-ads.txt" class="app-ads-link" target="_blank">app-ads.txt</a>
+        </div>
     </footer>
-  </div>
 
-  <!-- Small corner button for app-ads.txt -->
-  <a href="/app-ads.txt" class="ads-txt-btn" target="_blank" rel="noopener">ads.txt</a>
+    <script>
+        function copyEmail() {
+            const email = document.getElementById('emailAddress').innerText;
+            navigator.clipboard.writeText(email).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = 'Copied!';
+                setTimeout(() => { btn.innerText = 'Copy'; }, 2000);
+            });
+        }
+    </script>
 
-  <script>
-    // Auto-update footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
-
-    // Subtle neon pulse on hero title
-    const heroTitle = document.querySelector(".hero h1");
-    let glowPhase = 0;
-    setInterval(() => {
-      glowPhase += 0.08;
-      const intensity = 16 + Math.sin(glowPhase) * 8;
-      heroTitle.style.textShadow =
-        `0 0 ${intensity}px rgba(0, 243, 255, 0.65), 0 0 ${intensity * 1.8}px rgba(255, 42, 133, 0.35)`;
-    }, 60);
-  </script>
 </body>
 </html>
