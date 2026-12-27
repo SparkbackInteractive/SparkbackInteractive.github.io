@@ -1,199 +1,406 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <!-- Replace the content value below with your actual Google Site Verification tag if you have one -->
-  <meta name="google-site-verification" content="YOUR_VERIFICATION_CODE" />
-  <title>Sparkback Interactive | Official Support</title>
-  <style>
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="5uR6vy-MPWNNBQuxrY9DKwPGKnjFi6oQLSJXNqBJagA" />
+    <title>Sparkback Interactive | Indie Mobile Game Studio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #07070b;
+            --bg-card: #11111a;
+            --neon-cyan: #00f3ff;
+            --neon-purple: #b026ff;
+            --neon-orange: #ff5e00;
+            --text-main: #f0f0f5;
+            --text-muted: #9494a8;
+        }
 
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: #0b0f19;
-      color: #f1f5f9;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      line-height: 1.6;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-    .container {
-      width: 100%;
-      max-width: 560px;
-      background: #131b2e;
-      border: 1px solid #24304d;
-      border-radius: 16px;
-      padding: 28px 22px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-      overflow: hidden;
-    }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(176, 38, 255, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(0, 243, 255, 0.08), transparent 25%);
+        }
 
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-    }
+        h1, h2, h3, .logo {
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1.5px;
+        }
 
-    .header h1 {
-      font-size: 1.65rem;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      color: #ffffff;
-    }
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 8%;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(7, 7, 11, 0.85);
+        }
 
-    .header p {
-      font-size: 0.95rem;
-      color: #94a3b8;
-      margin-top: 6px;
-    }
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: var(--text-main);
+            text-decoration: none;
+            text-transform: uppercase;
+        }
 
-    .card {
-      width: 100%;
-      max-width: 100%;
-      background: #1b253f;
-      border: 1px solid #2c3a5e;
-      border-radius: 12px;
-      padding: 18px;
-      margin-bottom: 16px;
-      overflow: hidden;
-    }
+        .logo span {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.6);
+        }
 
-    .card:last-of-type {
-      margin-bottom: 0;
-    }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 2rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
 
-    .card h2 {
-      font-size: 1.05rem;
-      color: #38bdf8;
-      margin-bottom: 8px;
-    }
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
 
-    .card p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-bottom: 12px;
-    }
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 6rem 8% 4rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
 
-    .info-box {
-      width: 100%;
-      max-width: 100%;
-      min-width: 0;
-      background: #0f1627;
-      border: 1px solid #2c3a5e;
-      border-radius: 8px;
-      padding: 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+        .badge {
+            display: inline-block;
+            padding: 0.35rem 1rem;
+            border: 1px solid var(--neon-orange);
+            color: var(--neon-orange);
+            border-radius: 50px;
+            font-size: 0.75rem;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(255, 94, 0, 0.2);
+        }
 
-    .info-label {
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #94a3b8;
-    }
+        .hero h1 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(90deg, #ffffff, var(--neon-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
 
-    .info-box a {
-      color: #60a5fa;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-      max-width: 100%;
-      display: block;
-    }
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto 2.5rem;
+        }
 
-    .info-box a:hover {
-      text-decoration: underline;
-    }
+        .btn-primary {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: linear-gradient(45deg, var(--neon-purple), var(--neon-cyan));
+            color: #000;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 4px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
 
-    .links-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      width: 100%;
-    }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 25px rgba(0, 243, 255, 0.5);
+        }
 
-    .footer {
-      text-align: center;
-      margin-top: 22px;
-      font-size: 0.8rem;
-      color: #64748b;
-    }
+        /* Games Section */
+        .section {
+            padding: 4rem 8%;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
 
-    @media (max-width: 480px) {
-      body {
-        padding: 14px;
-      }
+        .section-title {
+            font-size: 1.6rem;
+            margin-bottom: 2rem;
+            border-left: 4px solid var(--neon-cyan);
+            padding-left: 1rem;
+        }
 
-      .container {
-        padding: 20px 16px;
-      }
+        .games-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
 
-      .header h1 {
-        font-size: 1.4rem;
-      }
+        .game-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 2rem;
+            align-items: center;
+            transition: border-color 0.3s;
+        }
 
-      .card {
-        padding: 14px;
-      }
+        .game-card:hover {
+            border-color: var(--neon-cyan);
+        }
 
-      .info-box {
-        padding: 10px 12px;
-      }
+        .game-card.upcoming:hover {
+            border-color: var(--neon-orange);
+        }
 
-      .info-box a {
-        font-size: 0.88rem;
-      }
-    }
-  </style>
+        .game-info h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .game-status {
+            color: var(--neon-cyan);
+            font-size: 0.8rem;
+            font-family: 'Orbitron', sans-serif;
+            margin-bottom: 1rem;
+            display: block;
+            text-transform: uppercase;
+        }
+
+        .game-status.upcoming {
+            color: var(--neon-orange);
+        }
+
+        .game-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 600px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid var(--neon-cyan);
+            color: var(--neon-cyan);
+            text-decoration: none;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 243, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .btn-disabled {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: 1px solid rgba(255, 94, 0, 0.4);
+            color: var(--neon-orange);
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.8rem;
+            border-radius: 4px;
+            white-space: nowrap;
+            cursor: default;
+            opacity: 0.85;
+        }
+
+        /* Contact Section */
+        .contact-box {
+            background: var(--bg-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .email-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1.5rem;
+            background: rgba(0, 0, 0, 0.4);
+            padding: 0.9rem 2.5rem;
+            width: 100%;
+            max-width: 650px;
+            border-radius: 4px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin: 1.25rem auto 0;
+            flex-wrap: wrap;
+        }
+
+        .email-text {
+            color: var(--neon-cyan);
+            font-family: monospace;
+            font-size: 1rem;
+        }
+
+        .copy-btn {
+            background: rgba(0, 243, 255, 0.15);
+            border: 1px solid var(--neon-cyan);
+            color: #fff;
+            padding: 0.3rem 0.8rem;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: background 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: var(--neon-cyan);
+            color: #000;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 8%;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-links {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .app-ads-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.75rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 0.25rem 0.6rem;
+            border-radius: 3px;
+            transition: border-color 0.2s, color 0.2s;
+        }
+
+        .app-ads-link:hover {
+            color: var(--neon-cyan);
+            border-color: var(--neon-cyan);
+        }
+
+        @media (max-width: 768px) {
+            .game-card {
+                grid-template-columns: 1fr;
+            }
+            footer {
+                flex-direction: column;
+                text-align: center;
+            }
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <h1>Sparkback Interactive</h1>
-      <p>Official Developer Page for <strong>Last Ship</strong></p>
+
+    <header>
+        <a href="#" class="logo">Sparkback <span>Interactive</span></a>
+        <nav class="nav-links">
+            <a href="#games">Games</a>
+            <a href="#contact">Support</a>
+        </nav>
     </header>
 
-    <section class="card">
-      <h2>Support, Feedback &amp; Bug Reports</h2>
-      <p>Have feedback, found a bug, or need help with <strong>Last Ship</strong>? Reach out to us directly via email:</p>
-      <div class="info-box">
-        <span class="info-label">Email</span>
-        <a href="mailto:lonewolfstudiosdev@gmail.com">lonewolfstudiosdev@gmail.com</a>
-      </div>
+    <section class="hero">
+        <div class="badge">New Horizon • Est. 2026</div>
+        <h1>Reignite the Thrill of Arcade Gaming</h1>
+        <p>Sparkback Interactive is an independent mobile game studio crafting fast-paced, high-stakes arcade and action experiences.</p>
+        <a href="#games" class="btn-primary">Explore Our Games</a>
     </section>
 
-    <section class="card">
-      <h2>Links &amp; Policies</h2>
-      <div class="links-row">
-        <div class="info-box">
-          <span class="info-label">Website</span>
-          <a href="https://sparkbackinteractive.github.io" target="_blank" rel="noopener noreferrer">
-            https://sparkbackinteractive.github.io
-          </a>
+    <section id="games" class="section">
+        <h2 class="section-title">Our Games</h2>
+        <div class="games-list">
+            <!-- Released Game -->
+            <div class="game-card">
+                <div class="game-info">
+                    <span class="game-status">Available on Google Play</span>
+                    <h3>Last Ship</h3>
+                    <p>Command the final vessel through hostile space. Dodge, survive, and push your reflexes to the limit in our debut mobile release.</p>
+                </div>
+                <div>
+                    <a href="https://play.google.com/store/apps/details?id=com.codecoreinteractive.lastship" class="btn-outline" target="_blank" rel="noopener noreferrer">Get on Google Play</a>
+                </div>
+            </div>
+
+            <!-- Coming Soon Game -->
+            <div class="game-card upcoming">
+                <div class="game-info">
+                    <span class="game-status upcoming">Coming Soon</span>
+                    <h3>Rocket Climb</h3>
+                    <p>Fire up the thrusters and ascend through relentless obstacles in a high-velocity vertical arcade challenge.</p>
+                </div>
+                <div>
+                    <span class="btn-disabled">Coming Soon</span>
+                </div>
+            </div>
         </div>
-        <div class="info-box">
-          <span class="info-label">Privacy Policy</span>
-          <a href="https://sites.google.com/view/lastshipprivacypolicy/home" target="_blank" rel="noopener noreferrer">
-            https://sites.google.com/view/lastshipprivacypolicy/home
-          </a>
-        </div>
-      </div>
     </section>
 
-    <footer class="footer">
-      &copy; 2026 Sparkback Interactive. All rights reserved.
+    <section id="contact" class="section">
+        <h2 class="section-title">Support & Inquiries</h2>
+        <div class="contact-box">
+            <p>Have feedback, bug reports, complaints, or business inquiries for Sparkback Interactive?</p>
+            <div class="email-row">
+                <span class="email-text" id="emailAddress">lonewolfstudiosdev@gmail.com</span>
+                <button class="copy-btn" onclick="copyEmail()">Copy</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>&copy; 2026 Sparkback Interactive. All rights reserved.</div>
+        <div class="footer-links">
+            <a href="/app-ads.txt" class="app-ads-link" target="_blank">app-ads.txt</a>
+        </div>
     </footer>
-  </main>
+
+    <script>
+        function copyEmail() {
+            const email = document.getElementById('emailAddress').innerText;
+            navigator.clipboard.writeText(email).then(() => {
+                const btn = document.querySelector('.copy-btn');
+                btn.innerText = 'Copied!';
+                setTimeout(() => { btn.innerText = 'Copy'; }, 2000);
+            });
+        }
+    </script>
+
 </body>
 </html>
